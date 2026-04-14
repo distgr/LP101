@@ -1,0 +1,598 @@
+{
+  "id": "problem-001",
+  "title": "Lens Factory Production Planning",
+  "topic": "Modeling",
+  "category": "Resource Allocation",
+  "summary": "Plan hourly production of three lens grades under machine-time limits to maximize total hourly profit.",
+  "sourcePath": "src/content/problems/problem-001.json",
+  "status": "published",
+  "steps": [
+    {
+      "id": 1,
+      "title": "Understand the Problem and Data",
+      "content": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Resource Allocation Problem: Lens Manufacturing Company"
+        },
+        {
+          "type": "paragraph",
+          "text": "A company produces three types of magnifier lenses: grade 1, grade 2, and grade 3. Each lens goes through three machine operations: molding, smoothing, and polishing."
+        },
+        {
+          "type": "paragraph",
+          "text": "The table below shows the hourly capacity of each machine for each lens type."
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, the molding machine can process at most 30 grade-1 lenses, or 50 grade-2 lenses, or 20 grade-3 lenses per hour."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "Molding",
+            "Smoothing",
+            "Polishing"
+          ],
+          "rows": [
+            [
+              "Grade 1 Lens",
+              "30",
+              "25",
+              "10"
+            ],
+            [
+              "Grade 2 Lens",
+              "50",
+              "40",
+              "20"
+            ],
+            [
+              "Grade 3 Lens",
+              "20",
+              "10",
+              "50"
+            ]
+          ]
+        },
+        {
+          "type": "capacity3d",
+          "axisTags": {
+            "x": "X",
+            "y": "Y",
+            "z": "Z"
+          },
+          "axisDescription": "Axes: X = Lens Grade, Z = Machine Type, Y = Hourly Capacity",
+          "interactionText": "Interaction: Drag with mouse (or touch) to rotate the view.",
+          "machinesTitle": "Machines",
+          "lensesTitle": "Lens Grades",
+          "machineLabels": [
+            "Molding",
+            "Smoothing",
+            "Polishing"
+          ],
+          "lensLabels": [
+            "Grade 1 Lens",
+            "Grade 2 Lens",
+            "Grade 3 Lens"
+          ],
+          "yTicks": [
+            0,
+            25,
+            50
+          ],
+          "values": [
+            [
+              30,
+              25,
+              10
+            ],
+            [
+              50,
+              40,
+              20
+            ],
+            [
+              20,
+              10,
+              50
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The hourly operating cost is $300 for the molding machine, $400 for the smoothing machine, and $600 for the polishing machine. Raw material costs are $12 for each grade-1 lens, $10 for each grade-2 lens, and $8 for each grade-3 lens. Market selling prices are $120 for grade 1, $70 for grade 2, and $80 for grade 3."
+        },
+        {
+          "type": "paragraph",
+          "text": "The company wants to schedule machine usage so that total profit from lens production is maximized."
+        },
+        {
+          "type": "paragraph",
+          "text": "Decision variables: x1, x2, and x3 denote hourly production quantities (lenses/hour) for grade 1, grade 2, and grade 3."
+        },
+        {
+          "type": "paragraph",
+          "text": "All coefficients are defined per hour, so every term in constraints and objective has consistent units."
+        },
+        {
+          "type": "paragraph",
+          "text": "Note: Profit from lens production is the objective function criterion."
+        },
+        {
+          "type": "tip",
+          "title": "Tip",
+          "text": "Before solving, verify units in every coefficient: each machine constraint should represent total hourly usage."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Compute Unit Profit (Objective Coefficients)",
+      "body": "Convert each machine hourly cost into unit cost per lens (cost/hour divided by lenses/hour), then add raw-material cost. Subtract total unit cost from selling price to get unit profit. Final unit profits are 22, 14, and 5 dollars for grades 1, 2, and 3.",
+      "code": "Max Z = 22x1 + 14x2 + 5x3",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "First convert machine hourly operating costs into cost per lens by dividing each machine cost by its hourly capacity for each grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then add raw-material cost and subtract total unit cost from selling price. This gives net profit per lens: 22 for grade 1, 14 for grade 2, and 5 for grade 3."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Lens Grade",
+            "Selling Price",
+            "Molding Cost",
+            "Smoothing Cost",
+            "Polishing Cost",
+            "Raw Material",
+            "Unit Profit"
+          ],
+          "rows": [
+            [
+              "Grade 1",
+              "$120",
+              "$300/30 = $10",
+              "$400/25 = $16",
+              "$600/10 = $60",
+              "$12",
+              "$120 - (10+16+60+12) = $22"
+            ],
+            [
+              "Grade 2",
+              "$70",
+              "$300/50 = $6",
+              "$400/40 = $10",
+              "$600/20 = $30",
+              "$10",
+              "$70 - (6+10+30+10) = $14"
+            ],
+            [
+              "Grade 3",
+              "$80",
+              "$300/20 = $15",
+              "$400/10 = $40",
+              "$600/50 = $12",
+              "$8",
+              "$80 - (15+40+12+8) = $5"
+            ]
+          ]
+        },
+        {
+          "type": "math",
+          "title": "Profit Objective",
+          "terms": [
+            {
+              "num": {
+                "base": "22x",
+                "sub": "1"
+              }
+            },
+            {
+              "num": {
+                "base": "14x",
+                "sub": "2"
+              }
+            },
+            {
+              "num": {
+                "base": "5x",
+                "sub": "3"
+              }
+            }
+          ],
+          "relation": "=",
+          "rhs": "Z"
+        },
+        {
+          "type": "paragraph",
+          "text": "Equivalent maximization form: Max Z = 22x1 + 14x2 + 5x3."
+        },
+        {
+          "type": "paragraph",
+          "text": "Interpretation: each additional grade-1 lens contributes $22/hour to total profit, grade-2 contributes $14/hour, and grade-3 contributes $5/hour."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Convert Objective for GLPK Minimization",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "GLPK solves minimization by default. To maximize profit, minimize the negative objective coefficients."
+        },
+        {
+          "type": "codeTabs",
+          "title": "Objective Coefficients",
+          "tabs": [
+            {
+              "language": "octave",
+              "label": "Octave",
+              "code": "c = [-22; -14; -5];"
+            },
+            {
+              "language": "python",
+              "label": "Python",
+              "code": "c = [-22, -14, -5]  # use for a minimization solver"
+            },
+            {
+              "language": "matlab",
+              "label": "MATLAB",
+              "code": "c = [-22; -14; -5];"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Build Molding-Time Constraint",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Each coefficient is machine time per lens, computed as 1 / (hourly capacity). For molding, total used molding time must be at most one hour."
+        },
+        {
+          "type": "paragraph",
+          "text": "Example: molding capacity for grade 1 is 30 lenses/hour, so molding time per grade-1 lens is 1/30 hour."
+        },
+        {
+          "type": "math",
+          "terms": [
+            {
+              "num": {
+                "base": "x",
+                "sub": "1"
+              },
+              "den": "30"
+            },
+            {
+              "num": {
+                "base": "x",
+                "sub": "2"
+              },
+              "den": "50"
+            },
+            {
+              "num": {
+                "base": "x",
+                "sub": "3"
+              },
+              "den": "20"
+            }
+          ],
+          "relation": "<=",
+          "rhs": "1"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Add Smoothing and Polishing Constraints",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Repeat the same time-usage logic for the smoothing and polishing machines."
+        },
+        {
+          "type": "math",
+          "title": "Smoothing",
+          "terms": [
+            {
+              "num": {
+                "base": "x",
+                "sub": "1"
+              },
+              "den": "25"
+            },
+            {
+              "num": {
+                "base": "x",
+                "sub": "2"
+              },
+              "den": "40"
+            },
+            {
+              "num": {
+                "base": "x",
+                "sub": "3"
+              },
+              "den": "10"
+            }
+          ],
+          "relation": "<=",
+          "rhs": "1"
+        },
+        {
+          "type": "math",
+          "title": "Polishing",
+          "terms": [
+            {
+              "num": {
+                "base": "x",
+                "sub": "1"
+              },
+              "den": "10"
+            },
+            {
+              "num": {
+                "base": "x",
+                "sub": "2"
+              },
+              "den": "20"
+            },
+            {
+              "num": {
+                "base": "x",
+                "sub": "3"
+              },
+              "den": "50"
+            }
+          ],
+          "relation": "<=",
+          "rhs": "1"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Write Constraints in Decimal Form",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "For coding, convert each reciprocal coefficient to decimal form. This is the same model, only a numeric representation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use enough decimal precision to avoid rounding drift. For instance, 1/30 = 0.033333..."
+        },
+        {
+          "type": "math",
+          "terms": [
+            {
+              "num": {
+                "base": "0.033333x",
+                "sub": "1"
+              }
+            },
+            {
+              "num": {
+                "base": "0.02x",
+                "sub": "2"
+              }
+            },
+            {
+              "num": {
+                "base": "0.05x",
+                "sub": "3"
+              }
+            }
+          ],
+          "relation": "<=",
+          "rhs": "1"
+        },
+        {
+          "type": "math",
+          "terms": [
+            {
+              "num": {
+                "base": "0.04x",
+                "sub": "1"
+              }
+            },
+            {
+              "num": {
+                "base": "0.025x",
+                "sub": "2"
+              }
+            },
+            {
+              "num": {
+                "base": "0.1x",
+                "sub": "3"
+              }
+            }
+          ],
+          "relation": "<=",
+          "rhs": "1"
+        },
+        {
+          "type": "math",
+          "terms": [
+            {
+              "num": {
+                "base": "0.1x",
+                "sub": "1"
+              }
+            },
+            {
+              "num": {
+                "base": "0.05x",
+                "sub": "2"
+              }
+            },
+            {
+              "num": {
+                "base": "0.02x",
+                "sub": "3"
+              }
+            }
+          ],
+          "relation": "<=",
+          "rhs": "1"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Build Constraint Matrix A and Vector B",
+      "body": "Put all left-hand-side coefficients in matrix A and right-hand limits in vector B, matching the order molding, smoothing, polishing.",
+      "code": "A = [0.033333, 0.02, 0.05;\\n     0.04,     0.025, 0.1;\\n     0.1,      0.05, 0.02];\\nB = [1; 1; 1];",
+      "content": [
+        {
+          "type": "codeTabs",
+          "title": "Constraint Matrix",
+          "tabs": [
+            {
+              "language": "octave",
+              "label": "Octave",
+              "code": "A = [0.033333, 0.02, 0.05;\n     0.04,     0.025, 0.1;\n     0.1,      0.05, 0.02];\n\nB = [1; 1; 1];"
+            },
+            {
+              "language": "python",
+              "label": "Python",
+              "code": "A = [[0.033333, 0.02, 0.05],\n     [0.04, 0.025, 0.1],\n     [0.1, 0.05, 0.02]]\n\nB = [1, 1, 1]"
+            },
+            {
+              "language": "matlab",
+              "label": "MATLAB",
+              "code": "A = [0.033333, 0.02, 0.05;\n     0.04,     0.025, 0.1;\n     0.1,      0.05, 0.02];\n\nB = [1; 1; 1];"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Set Constraint Types (ctype)",
+      "body": "All three constraints are <=, so each is 'U' in GLPK ctype.",
+      "code": "ctype = 'UUU';",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "All three machine constraints are upper-bound inequalities (<=). In GLPK ctype format, each one is represented by U."
+        },
+        {
+          "type": "codeTabs",
+          "title": "Constraint Type String",
+          "tabs": [
+            {
+              "language": "octave",
+              "label": "Octave",
+              "code": "ctype = 'UUU';"
+            },
+            {
+              "language": "python",
+              "label": "Python",
+              "code": "ctype = \"UUU\""
+            },
+            {
+              "language": "matlab",
+              "label": "MATLAB",
+              "code": "ctype = 'UUU';"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Set Variable Bounds (Non-Negativity)",
+      "content": [
+        {
+          "type": "math",
+          "terms": [
+            {
+              "num": {
+                "base": "x",
+                "sub": "1"
+              }
+            }
+          ],
+          "relation": ">=",
+          "rhs": 0
+        },
+        {
+          "type": "math",
+          "terms": [
+            {
+              "num": {
+                "base": "x",
+                "sub": "2"
+              }
+            }
+          ],
+          "relation": ">=",
+          "rhs": 0
+        },
+        {
+          "type": "math",
+          "terms": [
+            {
+              "num": {
+                "base": "x",
+                "sub": "3"
+              }
+            }
+          ],
+          "relation": ">=",
+          "rhs": 0
+        },
+        {
+          "type": "paragraph",
+          "text": "Production cannot be negative, so lower bounds are zero; no finite upper bound is given."
+        },
+        {
+          "type": "codeTabs",
+          "title": "Variable Bounds",
+          "tabs": [
+            {
+              "language": "octave",
+              "label": "Octave",
+              "code": "lb = [0; 0; 0];\nub = [inf; inf; inf];"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Solve and Report Maximum Profit",
+      "body": "Run GLPK, check solver status, and flip the sign at output because we minimized negative profit.",
+      "content": [
+        {
+          "type": "codeTabs",
+          "title": "Solve",
+          "tabs": [
+            {
+              "language": "octave",
+              "label": "Octave",
+              "code": "[x, obj_val, exitflag, output] = glpk(c, A, B, lb, ub, ctype);\n\nif exitflag == 0\n    fprintf(\"Optimal value: %f\\n\", -obj_val);\n    fprintf(\"x1 = %f, x2 = %f, x3 = %f\\n\", x(1), x(2), x(3));\nelse\n    fprintf(\"Status: %s\\n\", output.status);\nend"
+            },
+            {
+              "language": "python",
+              "label": "Python",
+              "code": "# Example with scipy.optimize.linprog (minimization)\n# objective = -profit to convert max to min\n\nfrom scipy.optimize import linprog\n\nc = [-22, -14, -5]\nA_ub = [[0.033333, 0.02, 0.05],\n        [0.04, 0.025, 0.1],\n        [0.1, 0.05, 0.02]]\nb_ub = [1, 1, 1]\nbounds = [(0, None), (0, None), (0, None)]\n\nres = linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, method=\"highs\")\n\nif res.success:\n    print(\"Optimal value:\", -res.fun)\n    print(\"x =\", res.x)\nelse:\n    print(\"Status:\", res.message)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

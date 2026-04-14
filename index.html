@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LP101</title>
+    <meta
+      name="description"
+      content="An open educational project for learning Linear Programming in a practical, structured way."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      #root {
+        visibility: hidden;
+      }
+
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 10% 5%, #ffffff 0, transparent 35%),
+          radial-gradient(circle at 90% 20%, #d8eee2 0, transparent 30%),
+          linear-gradient(180deg, #f2f2ec 0%, #ece9df 100%);
+        transition: opacity 220ms ease;
+      }
+
+      #boot-loader-inner {
+        display: grid;
+        justify-items: center;
+      }
+
+      #boot-loader-spinner {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        border: 3px solid #cfd5ca;
+        border-top-color: #e66d3c;
+        animation: boot-spin 0.8s linear infinite;
+      }
+
+      body.app-ready #root {
+        visibility: visible;
+      }
+
+      body.app-ready #boot-loader {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot-loader" role="status" aria-live="polite">
+      <div id="boot-loader-inner">
+        <div id="boot-loader-spinner"></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script>
+      window.addEventListener("load", function () {
+        document.body.classList.add("app-ready");
+
+        var loader = document.getElementById("boot-loader");
+        if (!loader) return;
+
+        var removeLoader = function () {
+          if (loader && loader.parentNode) {
+            loader.parentNode.removeChild(loader);
+          }
+        };
+
+        loader.addEventListener("transitionend", removeLoader, { once: true });
+        window.setTimeout(removeLoader, 700);
+      });
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
